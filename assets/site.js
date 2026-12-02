@@ -1,9 +1,7 @@
-/* matex.pro: the template's motion, without a framework */
 (() => {
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 
-  /* titles: one letter after the other, from a blur (10px, 10px lower) */
   for (const el of $$('[data-chars]')) {
     const hero = el.dataset.chars === 'mount';
     el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
@@ -37,7 +35,6 @@
     }
   }
 
-  /* scroll: the hero's phone leans back and grows while the glow draws in; the last phones drift at their own speeds */
   const phone = $('.hero .phone [data-lean]'), glow = $('.hero .glow[data-shrink]'), stage = $('.hero .stage');
   const cta = $('.cta .box'), three = $$('.phones .phone');
   const cur = {hero: 0, cta: 0}, want = {hero: 0, cta: 0};
@@ -57,7 +54,6 @@
   }
   if (!still) { addEventListener('scroll', aim, {passive: true}); addEventListener('resize', aim); aim(); }
 
-  /* carousel: arrows and swipe */
   const track = $('.track');
   if (track) {
     const n = track.children.length, [prev, next] = $$('.toggle button'); let i = 0;
@@ -69,20 +65,17 @@
     addEventListener('pointercancel', () => { x0 = null; });
   }
 
-  /* how it works */
   const tabs = $$('.tab'), shots = $$('.hiw .scr img');
   tabs.forEach((t, k) => t.addEventListener('click', () => {
     tabs.forEach((o, j) => o.setAttribute('aria-selected', j === k));
     shots.forEach((s, j) => s.classList.toggle('on', j === k));
   }));
 
-  /* questions: one open at a time */
   $$('.item>button').forEach(b => b.addEventListener('click', () => {
     const it = b.parentElement, open = !it.classList.contains('open');
     $$('.item').forEach(o => { const on = o === it && open; o.classList.toggle('open', on); $('button', o).setAttribute('aria-expanded', on); });
   }));
 
-  /* early access: Get Started and Sign up open the same pop-up */
   const early = $('#early');
   if (early) {
     const shut = () => early.close();
@@ -91,10 +84,9 @@
       early.showModal();
     }));
     $('[data-close]', early).addEventListener('click', shut);
-    early.addEventListener('click', e => { if (e.target === early) shut(); });   // a tap outside the card
+    early.addEventListener('click', e => { if (e.target === early) shut(); });
   }
 
-  /* phone menu */
   const nav = $('.nav'), mb = $('.menu-btn');
   const stuck = () => nav.classList.toggle('stuck', scrollY > 30);
   addEventListener('scroll', stuck, {passive: true}); stuck();
