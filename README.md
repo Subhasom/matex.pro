@@ -1,6 +1,6 @@
 # matex.pro
 
-The Matex website: plain HTML, CSS and JavaScript, no build step. The app itself is at https://app.matex.pro.
+The Matex website: plain HTML, CSS and JavaScript, no build step.
 
 | File | What |
 |---|---|

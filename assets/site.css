@@ -223,6 +223,16 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .nf .n404{font:400 clamp(180px,38vw,560px)/.9 var(--serif);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
 .nf .intro{display:grid;gap:28px;justify-items:center;padding:120px 24px 60px}
 
+/* early access pop-up (Get Started, Sign up) */
+.early{border:0;padding:32px;max-width:min(420px,calc(100vw - 32px));border-radius:24px;background:var(--emerald);color:#fff;text-align:center}
+.early[open]{display:flex;flex-direction:column;align-items:center;gap:16px;animation:pop .5s var(--spring)}
+.early::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.early p{color:var(--w60);text-wrap:balance}
+.early .btn{margin-top:8px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cols3 button{font-size:14px;line-height:1.5;text-align:left;transition:opacity .4s var(--spring-b)}
+@media (hover:hover){.cols3 button:hover{opacity:.6}}
+
 /* arrivals */
 .js [data-in]{opacity:.001;transform:translateY(var(--y,10px))}
 .js [data-in].in{opacity:1;transform:none;transition:opacity var(--t,.5s) var(--spring) var(--dl,0s),transform var(--t,.5s) var(--spring) var(--dl,0s)}

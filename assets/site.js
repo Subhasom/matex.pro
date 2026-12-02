@@ -82,6 +82,18 @@
     $$('.item').forEach(o => { const on = o === it && open; o.classList.toggle('open', on); $('button', o).setAttribute('aria-expanded', on); });
   }));
 
+  /* early access: Get Started and Sign up open the same pop-up */
+  const early = $('#early');
+  if (early) {
+    const shut = () => early.close();
+    $$('[data-early]').forEach(b => b.addEventListener('click', () => {
+      if (root.classList.contains('menu')) $('.menu-btn').click();
+      early.showModal();
+    }));
+    $('[data-close]', early).addEventListener('click', shut);
+    early.addEventListener('click', e => { if (e.target === early) shut(); });   // a tap outside the card
+  }
+
   /* phone menu */
   const nav = $('.nav'), mb = $('.menu-btn');
   const stuck = () => nav.classList.toggle('stuck', scrollY > 30);
