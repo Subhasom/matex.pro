@@ -14,6 +14,6 @@ The Matex website: plain HTML, CSS and JavaScript, no build step.
 
 Every page has the same header, phone menu and footer, with links from the site root (`/plan/`, `/#features`, `/legal/#privacy`) and assets from `/assets/`, so they work from any folder. A new page: copy a folder, change its title, description and `<main>`, and add it to the header, phone menu and footer of every page.
 
-*Get Started* and *Sign up* open the early-access pop-up (`#early`, on every page; `site.js`): the website doesn't link to the app. The alert cards on the home page name Priya, Autul, Rajesh and Dipankar, who work with us and use Matex.
+*Get Started* and *Sign In* open the early-access pop-up (`#early`, on every page; `site.js`): the website doesn't link to the app. The alert cards on the home page name Priya, Autul, Rajesh and Dipankar, who work with us and use Matex.
 
 To look at it locally: `python3 -m http.server 8690` in this folder, then http://127.0.0.1:8690.
