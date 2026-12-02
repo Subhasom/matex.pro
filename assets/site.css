@@ -126,7 +126,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
    radial-gradient(circle 1243px at 1184px 918px,rgba(43,236,232,.95) 80%,rgba(43,236,232,.8) 90%,rgba(43,236,232,.5) 100%,rgba(43,236,232,.2) 109%,rgba(43,236,232,0) 121%)}
 .hiw .cols{max-width:1408px;margin:0 auto;padding:0 80px;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .hiw .lc{position:relative}
-.hiw .phone{position:absolute;top:120px;left:50%;width:374px;margin-left:-187px}
+.hiw .phone{position:absolute;top:160px;left:50%;width:374px;margin-left:-187px}   /* starts just under "Market Advanced Trading Experience" */
 .hiw .phone .scr img{opacity:0;transition:opacity .5s var(--spring)}
 .hiw .phone .scr img.on{opacity:1}
 .hiw .rc{padding:120px 0 0;display:flex;flex-direction:column}
@@ -193,8 +193,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .fine b{font-weight:400;color:#fff}
 .word{display:block;width:100%;margin-top:40px}
 
-/* other pages */
-.sub .stage{height:auto;min-height:calc(100vh - 32px);padding-bottom:160px}
+/* Views, Changelog and the terms: sections of the one page */
+.vws{padding:var(--gap) 16px 0}
+.vws .stage{height:auto;padding-bottom:160px}
+.vws .hero-in{padding-top:120px}
 .views .glow{left:50%;top:-560px;width:3000px;height:2400px;margin-left:-1500px;
   background:radial-gradient(ellipse 909px 720px at 50% 620px,rgba(0,17,17,1) 60%,rgba(0,17,17,.6) 92%,rgba(0,17,17,0) 112%),radial-gradient(ellipse 1000px 900px at 50% 780px,rgba(43,236,232,.85) 60%,rgba(43,236,232,.5) 84%,rgba(43,236,232,0) 122%)}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin:80px auto 0}
@@ -209,7 +211,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .plan.pro .big{background:none;color:#000}
 .plan.pro li::before{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 10.3l2.4 2.3 4.6-5'/%3E%3C/svg%3E") center/contain}
 .plans+.center{margin-top:120px;display:grid;gap:16px}
-.doc{padding-top:200px}
+.doc{padding-top:var(--gap)}
 .doc .intro{display:grid;gap:24px;max-width:640px}
 .log{margin-top:120px;border-top:1px solid rgba(255,255,255,.14)}
 .log article{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;padding:56px 0;border-bottom:1px solid rgba(255,255,255,.14)}
@@ -312,7 +314,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
   .cols3{flex-wrap:wrap}.cols3>div{width:calc(50% - 12px)}
   .fine{margin-top:64px}
   .plan{padding:32px 24px}
-  .doc{padding-top:150px}
+  .vws{padding:var(--gap) 12px 0}
+  .vws .stage{height:auto;min-height:0;padding-bottom:96px}
+  .vws .hero-in{padding:72px 24px 0}
+  .log article{scroll-margin-top:64px}   /* a link to a clause: below the fixed menu bar */
   .log{margin-top:72px}
   .log article,.legal article{grid-template-columns:1fr;gap:20px;padding:40px 0}
 }
