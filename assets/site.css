@@ -185,6 +185,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .plan{border-radius:32px;background:#000;padding:40px;min-height:520px;display:flex;flex-direction:column;text-align:left}
 .plan .nm{font:400 40px/1.1 var(--serif);letter-spacing:-.02em}
 .plan .big{font:400 72px/1 var(--serif);letter-spacing:-.02em;margin:40px 0;background:linear-gradient(180deg,var(--cream),var(--turq));-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+.plan .per{margin:-32px 0 32px;opacity:.7}
 .plan ul{display:grid;gap:10px;margin-bottom:40px}
 .plan li{display:flex;gap:10px;align-items:flex-start}
 .plan li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 10.3l2.4 2.3 4.6-5'/%3E%3C/svg%3E") center/contain}
