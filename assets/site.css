@@ -56,6 +56,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
    radial-gradient(ellipse 909px 561px at 50% 789px,rgba(43,236,232,.95) 60%,rgba(43,236,232,.8) 78%,rgba(43,236,232,.5) 98%,rgba(43,236,232,.2) 118%,rgba(43,236,232,.06) 132%,rgba(43,236,232,0) 148%)}
 .hero-in{padding-top:152px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
 .hero-in .bottom{display:flex;flex-direction:column;align-items:center;gap:24px;max-width:454px}
+.hero-in .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .hero .phone{position:absolute;left:50%;top:517px;width:374px;margin-left:-187px;transform-origin:50% 0}
 
 .phone{position:relative;aspect-ratio:374/758}

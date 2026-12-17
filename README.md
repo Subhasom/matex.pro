@@ -11,7 +11,7 @@ The Matex website: plain HTML, CSS and JavaScript, no build step.
 | `assets/site.css`, `assets/site.js` | Style and motion |
 | `assets/fonts/` | Hedvig Letters Serif and BDO Grotesk (SIL Open Font License) |
 | `assets/img/` | Logo, phone frame and app screens (demo data, paper account; how they're made is below) |
-| `have-a-nice-trading.pdf` | The A4 Matex deck (https://matex.pro/have-a-nice-trading.pdf); its source and build script are in the private MATEX repository, `_RES/Deck/` |
+| `have-a-nice-trading.pdf` | The A4 Matex deck (https://matex.pro/have-a-nice-trading.pdf), linked from the home page's *Download the deck* button (next to *Get Started*) and *Matex deck (PDF)* in every footer's Navigation column; both open it in a new tab. Its source and build script are in the private MATEX repository, `_RES/Deck/` |
 | `favicon*`, `apple-touch-icon.png` | Icons |
 
 Every page has the same header, phone menu and footer, with links from the site root (`/pricing/`, `/#features`, `/legal/#privacy`) and assets from `/assets/`, so they work from any folder. A new page: copy a folder, change its title, description and `<main>`, and add it to the header, phone menu and footer of every page.
