@@ -93,3 +93,16 @@
   mb.addEventListener('click', () => { const on = root.classList.toggle('menu'); mb.textContent = on ? 'Close' : 'Menu'; mb.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; });
   $$('.sheet a').forEach(a => a.addEventListener('click', () => { root.classList.remove('menu'); mb.textContent = 'Menu'; document.body.style.overflow = ''; }));
 })();
+
+(() => {
+  const ID = 'G-HCZH89RTYM';
+  if (!ID) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', ID, {allow_google_signals: false, allow_ad_personalization_signals: false});
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+  document.head.appendChild(s);
+})();
