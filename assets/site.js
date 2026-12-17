@@ -93,14 +93,3 @@
   mb.addEventListener('click', () => { const on = root.classList.toggle('menu'); mb.textContent = on ? 'Close' : 'Menu'; mb.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; });
   $$('.sheet a').forEach(a => a.addEventListener('click', () => { root.classList.remove('menu'); mb.textContent = 'Menu'; document.body.style.overflow = ''; }));
 })();
-
-(() => {
-  const ID = 'GTM-NTRMRBKT';
-  if (!ID) return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
-  document.head.appendChild(s);
-})();
