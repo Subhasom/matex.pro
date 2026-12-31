@@ -6,7 +6,8 @@ The Matex website: plain HTML, CSS and JavaScript, no build step.
 |---|---|
 | `index.html` | The home page (`/`) |
 | `pricing/index.html`, `story/index.html`, `legal/index.html` | Pricing (`/pricing`; it was Plan at `/plan` until 15 Dec 2026, with no forwarder), Our Story (`/story`), and the privacy policy and terms (`/legal`, with `#privacy` and `#risk`): a folder with an `index.html` each, so addresses have no `.html`. GitHub Pages adds the closing slash (`/pricing/`). The terms are the app's own: change both together |
-| `robots.txt`, `sitemap.xml` | For search engines: everything may be crawled; the sitemap lists the four pages (change its `lastmod` dates when a page changes) |
+| `strategies/index.html` | Strategies (`/strategies`, Jan 2027): the eight strategies by name, one plain line each, in order of profit in the one-year backtest (22 Dec 2025 – 30 Dec 2026, 1 lot, default settings; the figures are in MATEX's README under Strategy 4, *Tests*). No strategy numbers and no technical explanations there. Linked from every header, phone menu and footer. *Read more* opens `/gettrendy/` for GetTrendy and https://lcv6.pro/ for LCV6.Day. When a figure changes, change the order too |
+| `robots.txt`, `sitemap.xml` | For search engines: everything may be crawled; the sitemap lists the five main pages (change its `lastmod` dates when a page changes) |
 | `404.html` | Page not found |
 | `assets/site.css`, `assets/site.js` | Style and motion |
 | `assets/fonts/` | Hedvig Letters Serif and BDO Grotesk (SIL Open Font License) |
