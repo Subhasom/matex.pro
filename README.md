@@ -7,7 +7,6 @@ The Matex website: plain HTML, CSS and JavaScript, no build step.
 | `index.html` | The home page (`/`) |
 | `pricing/index.html`, `story/index.html`, `legal/index.html` | Pricing (`/pricing`; it was Plan at `/plan` until 15 Dec 2026, with no forwarder), Our Story (`/story`), and the privacy policy and terms (`/legal`, with `#privacy` and `#risk`): a folder with an `index.html` each, so addresses have no `.html`. GitHub Pages adds the closing slash (`/pricing/`). The terms are the app's own: change both together |
 | `robots.txt`, `sitemap.xml` | For search engines: everything may be crawled; the sitemap lists the four pages (change its `lastmod` dates when a page changes) |
-| `.nojekyll` | Blank on purpose: tells GitHub Pages to serve the files as they are, without running them through Jekyll |
 | `404.html` | Page not found |
 | `assets/site.css`, `assets/site.js` | Style and motion |
 | `assets/fonts/` | Hedvig Letters Serif and BDO Grotesk (SIL Open Font License) |
