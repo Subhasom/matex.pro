@@ -196,9 +196,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .plan.pro li::before{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 10.3l2.4 2.3 4.6-5'/%3E%3C/svg%3E") center/contain}
 .plans+.center{margin-top:120px;display:grid;gap:16px}
 .ranks{list-style:none;margin:80px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.rank{display:flex;flex-direction:column;border-radius:32px;background:#000;padding:32px 28px;min-height:380px;text-align:left}
-.rank .no{font:400 24px/1 var(--serif);letter-spacing:-.02em;color:var(--w60)}
-.rank .tx{display:grid;gap:12px;margin:24px 0 40px}
+.rank{display:flex;flex-direction:column;border-radius:32px;background:#000;padding:32px 28px;min-height:340px;text-align:left}
+.rank .tx{display:grid;gap:12px;margin:0 0 40px}
 .rank .nm{font:400 clamp(28px,2.4vw,32px)/1.1 var(--serif);letter-spacing:-.02em}
 .rank .tx p{color:var(--w60)}
 .rank .btn{justify-self:start;margin-top:8px}
@@ -208,7 +207,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .rank.down .pl b{background:none;color:#fff}
 .rank.top{background:linear-gradient(180deg,var(--cream),var(--turq));color:#000}
 .rank.top .pl b{background:none;color:#000}
-.rank.top .no,.rank.top .tx p,.rank.top .pl span{color:rgba(0,0,0,.72)}
+.rank.top .tx p,.rank.top .pl span{color:rgba(0,0,0,.72)}
 .ranks-note{max-width:900px;margin:56px auto 0;text-align:center;text-wrap:balance;font-size:14px;color:rgba(255,255,255,.8)}
 .doc{padding-top:200px}
 .doc .intro{display:grid;gap:24px;max-width:640px}
@@ -256,7 +255,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
   .plans{grid-template-columns:1fr;max-width:560px}
   .plan{min-height:0}
   .ranks{grid-template-columns:repeat(2,1fr)}
-  .rank{min-height:320px}
+  .rank{min-height:280px}
 }
 @media (max-width:809px){
   :root{--side:24px;--gap:120px}
@@ -316,7 +315,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
   .plan{padding:32px 24px}
   .ranks{grid-template-columns:1fr;margin-top:56px;gap:16px}
   .rank{padding:24px;border-radius:24px;min-height:0}
-  .rank .tx{margin:16px 0 28px}
+  .rank .tx{margin:0 0 28px}
   .doc{padding-top:150px}
   .log article{scroll-margin-top:64px}
   .log{margin-top:72px}
