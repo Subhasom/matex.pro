@@ -195,17 +195,18 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .plan.pro .big{background:none;color:#000}
 .plan.pro li::before{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 10.3l2.4 2.3 4.6-5'/%3E%3C/svg%3E") center/contain}
 .plans+.center{margin-top:120px;display:grid;gap:16px}
-.ranks{list-style:none;margin:80px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.rank{display:flex;flex-direction:column;border-radius:32px;background:#000;padding:32px 28px;min-height:260px;text-align:left}
-.rank .tx{display:grid;gap:12px}
-.rank.top .tx{margin-bottom:40px}
+.ranks{list-style:none;margin:80px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:24px}
+.rank{display:flex;flex-direction:column;border-radius:32px;background:#000;padding:32px 28px;text-align:left}
+.rank .tx{display:grid;gap:12px;margin-bottom:40px}
 .rank .nm{font:400 clamp(28px,2.4vw,32px)/1.1 var(--serif);letter-spacing:-.02em}
 .rank .tx p{color:var(--w60)}
 .rank .btn{justify-self:start;margin-top:8px}
 .rank .pl{margin-top:auto;display:grid;gap:4px;justify-items:start}
-.rank .pl b{font:400 36px/1.1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
-.rank .pl span{font-size:14px}
+.rank .pl b{font:400 36px/1.1 var(--serif);letter-spacing:-.02em;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rank .pl span{font-size:14px;color:var(--w60)}
 .rank.top{background:linear-gradient(180deg,var(--cream),var(--turq));color:#000}
+.rank.down .pl b{background:none;color:#fff}
+.rank.top .pl b{background:none;color:#000}
 .rank.top .tx p,.rank.top .pl span{color:rgba(0,0,0,.72)}
 .ranks-note{max-width:900px;margin:56px auto 0;text-align:center;text-wrap:balance;font-size:14px;color:rgba(255,255,255,.8)}
 .doc{padding-top:200px}
@@ -259,7 +260,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 }
 @media (max-width:959px){
   .ranks{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rank{padding:28px;min-height:220px}
+  .rank{padding:28px}
   .rank .nm{font-size:28px}
 }
 @media (max-width:809px){
@@ -319,8 +320,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
   .fine{margin-top:64px}
   .plan{padding:32px 24px}
   .ranks{margin-top:56px}
-  .rank{padding:24px;border-radius:24px;min-height:0}
-  .rank.top .tx{margin-bottom:28px}
+  .rank{padding:24px;border-radius:24px}
+  .rank .tx{margin-bottom:28px}
   .doc{padding-top:150px}
   .log article{scroll-margin-top:64px}
   .log{margin-top:72px}
