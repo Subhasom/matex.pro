@@ -22,7 +22,7 @@ input,select{width:100%;min-height:46px;padding:10px 14px;font:16px var(--sans);
 select{appearance:none;-webkit-appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234c5766' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center}
 [aria-invalid=true]{border-color:#a3241b}.tip,.bad{font-size:14px;line-height:1.45;margin-top:6px;color:var(--mut)}.bad{color:#a3241b}.bad:empty{display:none}
 :focus-visible{outline:3px solid #7cb4ff;outline-offset:2px}
-#signin h2,#details h2{outline:0}.lead{margin-top:8px;color:var(--sec);max-width:46ch}.all{grid-column:1/-1}#google{min-height:46px;margin-top:22px;display:flex;align-items:center;color-scheme:light}.me{margin-top:16px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:6px 6px 6px 14px;background:#eef4fe;border:1px solid #cfe0fb;border-radius:12px}.me b{font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.3}.me button{flex:none;min-height:34px;padding:4px 12px;border:0;border-radius:99px;background:none;color:#1559c7;font:600 14px var(--sans);cursor:pointer}.me button:hover{background:#dbe8fd}
+#signin h2,#details h2{outline:0}.lead{margin-top:8px;color:var(--sec);max-width:46ch}.all{grid-column:1/-1}#google{height:44px;margin:20px -10px 0;padding:2px 10px;overflow:hidden;color-scheme:light}.me{margin-top:16px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:6px 6px 6px 14px;background:#eef4fe;border:1px solid #cfe0fb;border-radius:12px}.me b{font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.3}.me button{flex:none;min-height:34px;padding:4px 12px;border:0;border-radius:99px;background:none;color:#1559c7;font:600 14px var(--sans);cursor:pointer}.me button:hover{background:#dbe8fd}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border-radius:99px;font:600 15px var(--sans);border:1px solid #ccd4df;background:#fff;color:var(--ink);text-decoration:none;text-align:center;cursor:pointer}.btn:hover{background:#f1f5fb}
 .btn.go{background:var(--ink);border-color:var(--ink);color:#fff}.btn.go:hover{background:#1d3654}.btn:disabled{opacity:.45;cursor:default}
 #say{margin-top:18px;padding:12px 16px;border-radius:14px;background:#fdeeec;color:#8c1f17;font-size:15px}#say:empty{display:none}#send{margin-top:20px}
@@ -70,8 +70,8 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
 </div>
 <script>
 (function () {
-  var SCRIPT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
-  var CLIENT_ID = '405573096091-t8sec6l44j9l7q3vknj99da0qape2qbt.apps.googleusercontent.com';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRB6qYx_GeJ_Tg7BLE1u5PFs3I9K4lSbctLrodFLhOTGb5LmcOqQQNavbFNR3CZ8fA/exec';
+  var CLIENT_ID = '83914195804-guiqupsenjbs9o2emc4rb5hpgdl6fbov.apps.googleusercontent.com';
 
   var $ = function (id) { return document.getElementById(id); };
   var ready = SCRIPT_URL.indexOf('PASTE') !== 0 && CLIENT_ID.indexOf('PASTE') !== 0, token = '', ends = 0, busy = false;
@@ -177,7 +177,7 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
   s.src = 'https://accounts.google.com/gsi/client?hl=en'; s.async = true;
   s.onload = function () {
     google.accounts.id.initialize({ client_id: CLIENT_ID, callback: signed, ux_mode: 'popup', auto_select: false });
-    google.accounts.id.renderButton($('google'), { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', logo_alignment: 'center', width: Math.max(200, Math.min(400, $('google').clientWidth)) });
+    google.accounts.id.renderButton($('google'), { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', logo_alignment: 'center', width: Math.max(200, Math.min(400, $('google').clientWidth - 20)) });
   };
   s.onerror = function () { $('e-email').textContent = 'Google sign-in could not load. Turn off any blocker for this page and refresh it.'; };
   document.head.appendChild(s);
