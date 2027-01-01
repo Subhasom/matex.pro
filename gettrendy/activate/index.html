@@ -22,7 +22,7 @@ input,select{width:100%;min-height:46px;padding:10px 14px;font:16px var(--sans);
 select{appearance:none;-webkit-appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234c5766' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center}
 [aria-invalid=true]{border-color:#a3241b}.tip,.bad{font-size:14px;line-height:1.45;margin-top:6px;color:var(--mut)}.bad{color:#a3241b}.bad:empty{display:none}
 :focus-visible{outline:3px solid #7cb4ff;outline-offset:2px}
-#human{margin-top:22px;min-height:78px}#human:empty{display:none}
+#google{min-height:46px;display:flex;align-items:center;color-scheme:light}.me{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:6px 6px 6px 14px;background:#eef4fe;border:1px solid #cfe0fb;border-radius:12px}.me b{font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.3}.me button{flex:none;min-height:34px;padding:4px 12px;border:0;border-radius:99px;background:none;color:#1559c7;font:600 14px var(--sans);cursor:pointer}.me button:hover{background:#dbe8fd}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border-radius:99px;font:600 15px var(--sans);border:1px solid #ccd4df;background:#fff;color:var(--ink);text-decoration:none;text-align:center;cursor:pointer}.btn:hover{background:#f1f5fb}
 .btn.go{background:var(--ink);border-color:var(--ink);color:#fff}.btn.go:hover{background:#1d3654}.btn:disabled{opacity:.45;cursor:default}
 #say{margin-top:18px;padding:12px 16px;border-radius:14px;background:#fdeeec;color:#8c1f17;font-size:15px}#say:empty{display:none}#send{margin-top:20px}
@@ -39,7 +39,7 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
 @media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.ticket{border-left:0;border-top:1px solid #cfe0fb}}
 @media(max-width:600px){.ask,.sent,.ticket{padding:24px 18px}.two{grid-template-columns:minmax(0,1fr)}h1{margin:24px 0 18px}#send{width:100%}}
 </style></head><body><div class="wrap">
-<header><a class="logo" href="/gettrendy/"><i></i>GetTrendy</a><span>Same-day trend confirmation for NIFTY</span></header>
+<header><a class="logo" href="/gettrendy/"><i></i>GetTrendy</a><span>TradingView Indicator Access Request</span></header>
 <h1>Get your Access Code for GetTrendy</h1>
 <main class="desk">
   <form class="ask" id="form" novalidate>
@@ -47,19 +47,18 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
     <div class="two">
       <div class="f"><label for="name">Name</label><input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Rahul Sharma" aria-describedby="e-name"><p class="bad" id="e-name"></p></div>
       <div class="f"><label for="phone">WhatsApp number</label><input type="tel" id="phone" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="98765 43210" aria-describedby="e-phone t-phone"><p class="bad" id="e-phone"></p><p class="tip" id="t-phone">Outside India? Start with + and your country code.</p></div>
-      <div class="f"><label for="email">Email</label><input type="email" id="email" autocomplete="email" maxlength="120" placeholder="name@example.com" aria-describedby="e-email"><p class="bad" id="e-email"></p></div>
+      <div class="f" role="group" aria-labelledby="l-email"><label id="l-email">Email, from your Google account</label><div id="google"></div><div class="me" id="me" hidden><b id="email"></b><button type="button" id="other">Change</button></div><p class="bad" id="e-email" role="alert"></p><p class="tip" id="t-email">Signing in shows us the email is yours. We never see your password or your mail.</p></div>
       <div class="f"><label for="experience">Trading experience</label><select id="experience" aria-describedby="e-experience"><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 to 10 years</option><option>More than 10 years</option></select><p class="bad" id="e-experience"></p></div>
     </div>
-    <div id="human"></div><p class="bad" id="e-human"></p>
     <div id="say" role="alert"></div>
     <button class="btn go" id="send">Request my code</button>
-    <p class="fine">Team GetTrendy uses these details to give you a code and to reply on WhatsApp.</p>
+    <p class="fine">Team GetTrendy uses these details to give you a code and to reply on WhatsApp. From Google we keep only your email address.</p>
   </form>
   <section class="sent" id="sent" hidden><h2 id="done" tabindex="-1">Request sent</h2><p id="thanks"></p><div id="got" hidden><div class="slip"><span>Your access code</span><div id="code"></div><p id="until"></p></div><button class="btn go" id="copy" type="button">Copy code</button><p class="fine">Save this code now. This page cannot show it again.</p></div></section>
   <aside class="ticket">
     <h2 id="side">Your code</h2>
     <div class="stars" id="stars" aria-hidden="true">******</div>
-    <ol id="before"><li><span><b>Send this form.</b> Your first code appears here straight away.</span></li><li><span><b>Turn on GetTrendy.</b> Type the 6 digits into its settings on TradingView.</span></li><li><span><b>Need another code later?</b> Send the form again. We check it and reply on WhatsApp.</span></li></ol>
+    <ol id="before"><li><span><b>Sign in and send this form.</b> Your first code appears here straight away.</span></li><li><span><b>Turn on GetTrendy.</b> Type the 6 digits into its settings on TradingView.</span></li><li><span><b>Need another code later?</b> Send the form again. We check it and reply on WhatsApp.</span></li></ol>
     <ol id="after" hidden><li><span><b>Add to favorites.</b> Sign in to TradingView, open the GetTrendy page and select Add to favorites.</span></li><li><span><b>Put it on a chart.</b> Open NSE:NIFTY on the 5-minute chart, select Indicators, then Favorites, and choose GetTrendy.</span></li><li><span><b>Enter the code.</b> Open the settings of GetTrendy, type the code into Activation Code on the Inputs tab and select OK.</span></li></ol>
     <a class="btn" href="https://in.tradingview.com/script/JBUEcWJK-GetTrendy/" target="_blank" rel="noopener">Open GetTrendy on TradingView</a>
   </aside>
@@ -69,19 +68,19 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
 <script>
 (function () {
   var SCRIPT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
-  var SITE_KEY = 'PASTE_RECAPTCHA_SITE_KEY_HERE';
+  var CLIENT_ID = 'PASTE_GOOGLE_CLIENT_ID_HERE';
 
   var $ = function (id) { return document.getElementById(id); };
-  var ready = SCRIPT_URL.indexOf('PASTE') !== 0 && SITE_KEY.indexOf('PASTE') !== 0, widget = null, busy = false;
+  var ready = SCRIPT_URL.indexOf('PASTE') !== 0 && CLIENT_ID.indexOf('PASTE') !== 0, token = '', ends = 0, loaded = false, busy = false;
   var SAY = {
-    waiting: 'A request from this WhatsApp number is already with our team. Please look for our message on WhatsApp.',
+    waiting: 'You already have a request with our team. Please look for our message on WhatsApp.',
     busy: 'Many people are sending requests right now. Please try again in a minute.',
     server: 'Something went wrong on our side. Please try again in a few minutes.',
     offline: 'We could not reach our server. Check your connection and try again.'
   };
   var NEED = {
     name: 'Enter your name, using letters only.', phone: 'Enter a full mobile number, for example 98765 43210.',
-    email: 'Enter a full email address, for example name@example.com.', experience: 'Choose your trading experience.'
+    experience: 'Choose your trading experience.'
   };
 
   function phone(value) {
@@ -97,7 +96,6 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
   var CHECK = {
     name: function (v) { return /^\p{L}[\p{L}\p{M}\u200c\u200d .'’-]{1,59}$/u.test(v); },
     phone: function (v) { return !!phone(v); },
-    email: function (v) { return v.length <= 120 && /^[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v); },
     experience: function (v) { return !!v; }
   };
   function val(id) { return $(id).value.replace(/\s+/g, ' ').trim(); }
@@ -114,22 +112,23 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
     if (busy || !ready) { return; }
     $('say').textContent = '';
     var wrong = Object.keys(CHECK).filter(function (id) { return !mark(id, !CHECK[id](val(id))); });
-    var token = widget === null ? '' : grecaptcha.getResponse(widget);
-    $('e-human').textContent = token ? '' : widget === null ? 'The “I’m not a robot” check has not loaded. Refresh the page and try again.' : 'Tick “I’m not a robot”.';
+    if (token && Date.now() > ends - 60000) { out('Your Google sign-in ran out. Please sign in again.'); }
+    else if (!token) { out(loaded ? 'Sign in with Google to confirm your email.' : 'Google sign-in has not loaded. Refresh the page and try again.'); }
     if (wrong.length) { $(wrong[0]).focus(); return; }
     if (!token) { return; }
     wait(true);
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 45000);
     fetch(SCRIPT_URL, {
       method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'request', name: val('name'), phone: phone(val('phone')) ? '+' + phone(val('phone')) : '', email: val('email'), experience: val('experience'), captcha: token })
+      body: JSON.stringify({ action: 'request', name: val('name'), phone: phone(val('phone')) ? '+' + phone(val('phone')) : '', experience: val('experience'), google: token })
     }).then(function (r) { return r.json(); }).then(function (r) {
       if (r.ok) { sent(r); return; }
       if (r.error === 'field' && NEED[r.detail]) { mark(r.detail, true); $(r.detail).focus(); }
-      else if (r.error === 'captcha') { $('e-human').textContent = 'The “I’m not a robot” check ran out. Tick it again.'; }
+      else if (r.error === 'signin') { out('Google could not confirm this sign-in. Please sign in again.'); }
+      else if (r.error === 'email') { out('We cannot use this email address. Please sign in with another Google account.'); }
       else { $('say').textContent = SAY[r.error] || SAY.server; }
     }).catch(function () { $('say').textContent = SAY.offline; }).then(function () {
-      clearTimeout(timer); wait(false); if (widget !== null) { grecaptcha.reset(widget); }
+      clearTimeout(timer); wait(false);
     });
   });
 
@@ -140,7 +139,7 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
       $('code').textContent = r.code; $('until').textContent = 'Works until the end of ' + r.until + ', India time';
       $('got').hidden = false; $('side').textContent = 'Turn on GetTrendy'; $('stars').hidden = true; $('before').hidden = true; $('after').hidden = false; $('after').style.marginTop = '20px';
     } else if (r.again) {
-      $('thanks').append('Thanks, ' + val('name') + '. This number already had its first code, so our team will check this request and reply to ', b, ' on WhatsApp.');
+      $('thanks').append('Thanks, ' + val('name') + '. You have already had your first code, so our team will check this request and reply to ', b, ' on WhatsApp.');
     } else {
       $('thanks').append('Thanks, ' + val('name') + '. Our team will send your code to ', b, ' on WhatsApp.');
     }
@@ -153,12 +152,32 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
   });
 
   if (!ready) { $('send').disabled = true; $('say').textContent = 'Requests are not open yet. Please come back soon.'; return; }
-  window.humanReady = function () {
-    widget = grecaptcha.render('human', { sitekey: SITE_KEY, size: $('human').parentNode.clientWidth < 342 ? 'compact' : 'normal', callback: function () { $('e-human').textContent = ''; } });
-  };
+  function out(why) {
+    token = ''; $('me').hidden = true; $('google').hidden = false; $('t-email').hidden = false; $('e-email').textContent = why || '';
+  }
+  function read(t) {
+    try {
+      return JSON.parse(decodeURIComponent(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')).split('').map(function (c) { return '%' + ('0' + c.charCodeAt(0).toString(16)).slice(-2); }).join('')));
+    } catch (e) { return {}; }
+  }
+  function signed(r) {
+    var me = read(r.credential || '');
+    if (!me.email) { out('Google could not confirm this sign-in. Please sign in again.'); return; }
+    token = r.credential; ends = me.exp * 1000;
+    $('email').textContent = me.email; $('e-email').textContent = '';
+    $('me').hidden = false; $('google').hidden = true; $('t-email').hidden = true;
+    if (!val('name') && CHECK.name(me.name || '')) { $('name').value = me.name; mark('name', false); }
+  }
+  $('other').addEventListener('click', function () { google.accounts.id.disableAutoSelect(); out(); });
+  if (/FBAN|FBAV|Instagram|Line\/|; wv\)/.test(navigator.userAgent)) { $('e-email').textContent = 'Google sign-in does not work inside other apps. Open this page in Chrome or Safari.'; }
   var s = document.createElement('script');
-  s.src = 'https://www.google.com/recaptcha/api.js?onload=humanReady&render=explicit'; s.async = true;
-  s.onerror = function () { $('e-human').textContent = 'The “I’m not a robot” check could not load. Turn off any blocker for this page and refresh it.'; };
+  s.src = 'https://accounts.google.com/gsi/client?hl=en'; s.async = true;
+  s.onload = function () {
+    loaded = true;
+    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: signed, ux_mode: 'popup', auto_select: false });
+    google.accounts.id.renderButton($('google'), { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', logo_alignment: 'center', width: Math.max(200, Math.min(400, $('google').clientWidth)) });
+  };
+  s.onerror = function () { $('e-email').textContent = 'Google sign-in could not load. Turn off any blocker for this page and refresh it.'; };
   document.head.appendChild(s);
 })();
 </script></body></html>
