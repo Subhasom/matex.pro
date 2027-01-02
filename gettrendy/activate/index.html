@@ -22,7 +22,7 @@ input,select{width:100%;min-height:46px;padding:10px 14px;font:16px var(--sans);
 select{appearance:none;-webkit-appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234c5766' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center}
 [aria-invalid=true]{border-color:#a3241b}.tip,.bad{font-size:14px;line-height:1.45;margin-top:6px;color:var(--mut)}.bad{color:#a3241b}.bad:empty{display:none}
 :focus-visible{outline:3px solid #7cb4ff;outline-offset:2px}
-#signin h2,#details h2{outline:0}.lead{margin-top:8px;color:var(--sec);max-width:46ch}.all{grid-column:1/-1}#google{height:44px;margin:20px -10px 0;padding:2px 10px;overflow:hidden;color-scheme:light}.me{margin-top:16px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:6px 6px 6px 14px;background:#eef4fe;border:1px solid #cfe0fb;border-radius:12px}.me b{font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.3}.me button{flex:none;min-height:34px;padding:4px 12px;border:0;border-radius:99px;background:none;color:#1559c7;font:600 14px var(--sans);cursor:pointer}.me button:hover{background:#dbe8fd}
+#signin h2,#details h2{outline:0}.lead{margin-top:8px;color:var(--sec);max-width:46ch}.all{grid-column:1/-1}#google{height:44px;margin:20px -10px 0;padding:2px 10px;overflow:hidden;color-scheme:light}.me{margin-top:16px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:11px 8px 11px 16px;background:#eef4fe;border:1px solid #cfe0fb;border-radius:12px}.me p{line-height:1.35;overflow-wrap:anywhere}.me b{display:block;font-weight:600;font-size:16px}.me b:empty{display:none}.me span{color:var(--sec)}.me button{flex:none;min-height:34px;padding:4px 12px;border:0;border-radius:99px;background:none;color:#1559c7;font:600 14px var(--sans);cursor:pointer}.me button:hover{background:#dbe8fd}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border-radius:99px;font:600 15px var(--sans);border:1px solid #ccd4df;background:#fff;color:var(--ink);text-decoration:none;text-align:center;cursor:pointer}.btn:hover{background:#f1f5fb}
 .btn.go{background:var(--ink);border-color:var(--ink);color:#fff}.btn.go:hover{background:#1d3654}.btn:disabled{opacity:.45;cursor:default}
 #say{margin-top:18px;padding:12px 16px;border-radius:14px;background:#fdeeec;color:#8c1f17;font-size:15px}#say:empty{display:none}#send{margin-top:20px}
@@ -43,19 +43,19 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
 <h1>Get your Access Code for GetTrendy</h1>
 <main class="desk">
   <form class="ask" id="form" novalidate>
-    <div id="signin"><h2 id="first" tabindex="-1">Sign in with Google first</h2><p class="lead" id="lead">This confirms your email address. Your details come next.</p><div id="google"></div><p class="bad" id="e-email" role="alert"></p><p class="tip" id="t-email">We never see your password or your mail.</p></div>
+    <div id="signin"><h2 id="first" tabindex="-1">Sign in with Google first</h2><p class="lead" id="lead">We take your name and email address from Google. Your other details come next.</p><div id="google"></div><p class="bad" id="e-email" role="alert"></p><p class="tip" id="t-email">We never see your password or your mail.</p></div>
     <div id="details" hidden>
     <h2 id="yours" tabindex="-1">Your details</h2>
-    <div class="me"><span>Signed in as <b id="email"></b></span><button type="button" id="other">Change</button></div>
+    <div class="me"><p><b id="who"></b><span id="email"></span></p><button type="button" id="other">Change</button></div>
     <div class="two">
-      <div class="f"><label for="name">Name</label><input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Rahul Sharma" aria-describedby="e-name"><p class="bad" id="e-name"></p></div>
+      <div class="f all" id="namebox" hidden><label for="name">Name</label><input type="text" id="name" autocomplete="name" maxlength="60" placeholder="Rahul Sharma" aria-describedby="e-name"><p class="bad" id="e-name"></p></div>
       <div class="f"><label for="phone">WhatsApp number</label><input type="tel" id="phone" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="98765 43210" aria-describedby="e-phone t-phone"><p class="bad" id="e-phone"></p><p class="tip" id="t-phone">Outside India? Start with + and your country code.</p></div>
-      <div class="f all"><label for="experience">Trading experience</label><select id="experience" aria-describedby="e-experience"><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 to 10 years</option><option>More than 10 years</option></select><p class="bad" id="e-experience"></p></div>
+      <div class="f"><label for="experience">Trading experience</label><select id="experience" aria-describedby="e-experience"><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 to 10 years</option><option>More than 10 years</option></select><p class="bad" id="e-experience"></p></div>
     </div>
     <div id="say" role="alert"></div>
     <button class="btn go" id="send">Request my code</button>
     </div>
-    <p class="fine">Team GetTrendy uses these details to give you a code and to reply on WhatsApp. From Google we keep only your email address.</p>
+    <p class="fine">Team GetTrendy uses these details to give you a code and to reply on WhatsApp. From Google we keep only your name and email address.</p>
   </form>
   <section class="sent" id="sent" hidden><h2 id="done" tabindex="-1">Request sent</h2><p id="thanks"></p><div id="got" hidden><div class="slip"><span>Your access code</span><div id="code"></div><p id="until"></p></div><button class="btn go" id="copy" type="button">Copy code</button><p class="fine">Save this code now. This page cannot show it again.</p></div></section>
   <aside class="ticket">
@@ -125,7 +125,7 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
       body: JSON.stringify({ action: 'request', name: val('name'), phone: phone(val('phone')) ? '+' + phone(val('phone')) : '', experience: val('experience'), google: token })
     }).then(function (r) { return r.json(); }).then(function (r) {
       if (r.ok) { sent(r); return; }
-      if (r.error === 'field' && NEED[r.detail]) { mark(r.detail, true); $(r.detail).focus(); }
+      if (r.error === 'field' && NEED[r.detail]) { if (r.detail === 'name') { askName(true); } mark(r.detail, true); $(r.detail).focus(); }
       else if (r.error === 'signin') { out('Google could not confirm this sign-in. Please sign in again.'); }
       else if (r.error === 'email') { out('We cannot use this email address. Please sign in with another Google account.'); }
       else { $('say').textContent = SAY[r.error] || SAY.server; }
@@ -157,6 +157,7 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
   function out(why) {
     token = ''; $('details').hidden = true; $('signin').hidden = false; $('e-email').textContent = why || ''; $('first').focus();
   }
+  function askName(on) { $('namebox').hidden = !on; $('who').textContent = on ? '' : val('name'); }
   function read(t) {
     try {
       return JSON.parse(decodeURIComponent(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')).split('').map(function (c) { return '%' + ('0' + c.charCodeAt(0).toString(16)).slice(-2); }).join('')));
@@ -166,9 +167,10 @@ footer{max-width:78ch;margin:26px auto 0;font-size:13px;line-height:1.6;color:va
     var me = read(r.credential || '');
     if (!me.email) { out('Google could not confirm this sign-in. Please sign in again.'); return; }
     token = r.credential; ends = me.exp * 1000;
+    var name = String(me.name || '').replace(/[^\p{L}\p{M}\u200c\u200d .'’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 60).trim();
+    $('name').value = name; mark('name', false); askName(!CHECK.name(name));
     $('email').textContent = me.email; $('e-email').textContent = '';
     $('say').textContent = ''; $('signin').hidden = true; $('details').hidden = false;
-    if (!val('name') && CHECK.name(me.name || '')) { $('name').value = me.name; mark('name', false); }
     $('yours').focus();
   }
   $('other').addEventListener('click', function () { google.accounts.id.disableAutoSelect(); out(); });
